@@ -1,0 +1,8 @@
+.lake/
+*.olean*
+*.ilean
+*.trace
+*.ir
+tmp/
+run.ps1
+*.log
