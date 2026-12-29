@@ -15,7 +15,7 @@ lake env lean Beamforming.lean
 lake env lean ProofAudit.lean
 ```
 
-The first cache download can be large. The last two commands print the axiom dependencies of the principal results and a wider list of 376 named theorems and lemmas, respectively. A normal build checks the local declarations with the Lean kernel. The expected foundations are propositional extensionality, classical choice and quotient soundness. The presence of a theorem hypothesis is separate from its axiom audit. Inspect the signatures and definitions to see what remains assumed.
+The first cache download can be large. The last two commands print the axiom dependencies of the principal results and a wider list of 392 named theorems and lemmas, respectively. A normal build checks the local declarations with the Lean kernel. The expected foundations are propositional extensionality, classical choice and quotient soundness. The presence of a theorem hypothesis is separate from its axiom audit. Inspect the signatures and definitions to see what remains assumed.
 
 ## Model and proof map
 
@@ -40,10 +40,14 @@ The first cache download can be large. The last two commands print the axiom dep
 | [CompactVague](CompactVague.lean), [CompactDensity](CompactDensity.lean) | Extraction of a further vague limit by compactification, domination by Lebesgue measure via the cube count and Besicovitch covering, and an integrable Radon–Nikodym density with the packing cap. |
 | [SmoothTests](SmoothTests.lean) | Approximation by smooth ambient polynomials, including convergence of the dual pairing and of the extremal power level. |
 | [TestPower](TestPower.lean) | Passing from estimates for a fixed test on annuli to the total power, including control near the origin and at infinity. |
+| [TestPowerRay](TestPowerRay.lean), [TestPowerPolar](TestPowerPolar.lean) | A pointwise estimate at large Euclidean radii for each fixed polynomial implies the uniform array bound and the collected-power estimate along every subsequence with a limiting density. |
+| [SmoothWeighted](SmoothWeighted.lean), [PhysicalShape](PhysicalShape.lean) | Approximation of the selected test in the weighted integral for every admissible limiting density. The proof then forces saturation and weak convergence of the scaled empirical measures. |
 
-**Inputs still required for the physical spacing theorem.** The model here is the normalized circle or sphere with unrestricted locations. The lower bound in `lower_of_polynomial` requires a uniform power estimate for every fixed polynomial. The interval in `interval_of_polynomial` also requires `ClippedConstructions`. This is a sequence of separated discrete designs for each clipped optimal radius with bounds on the scaled residual and weight power. The limiting shape in `shape_from_power` uses the physical packing bound and enough power estimates to approximate the selected test on each limiting density. Threshold normalization and existence of the density are conclusions of the supporting proofs.
+**Remaining inputs for Theorem 1.** Read `lower_from_far_field` and `interval_from_far_field` in [PhysicalInterval](PhysicalInterval.lean) and `shape_from_far_field` in [PhysicalShape](PhysicalShape.lean). All three apply to the normalized circle or sphere with the actual plane waves. The lower bound takes every nonzero L² target. The one-sided shape assumes convergence of the scaled layout error to the indicated value. The interval includes the optimal one-sided limit. Three steps remain.
 
-Open steps include the sharp uniform stationary-phase estimate for actual plane waves, the sharp lattice recovery sequence for the half-derivative class, and importing a checked three-dimensional Kepler proof into the same build. The rough planar recovery used for the fixed-height rate does not provide the sharp leading coefficient.
+1. **Packing.** `plane_pack` proves the planar bound. In three dimensions, `space_pack` takes the explicit Kepler counting theorem as a hypothesis. A separately checked theorem on another Lean version would still require integration into this build.
+2. **Far field.** The pointwise bound sufficient for `PolynomialFar` is displayed in `polynomial_far_of_rays`. For every fixed polynomial z and arbitrary positive tolerance, the squared magnitude of the test pairing times (kr)^(m−1) must be bounded, at every sufficiently large radius and uniformly in direction u, by Aₘ (|z(u)| + |z(−u)|)² plus the tolerance. Here A₂ = 1/(2π) and A₃ = 1/4. The stationary phase argument establishing this estimate remains open in Lean.
+3. **Upper bound.** Only the interval requires `ClippedConstructions`, a family of separated designs for the clipped optimal profile with the specified limits on the scaled residual and weight power. The proof from the half-derivative hypothesis still requires the actual lattice construction and alias estimates. The planar recovery in Theorem 2 supplies the order of decay without the sharp leading coefficient.
 
 ### Theorem 2. Height
 

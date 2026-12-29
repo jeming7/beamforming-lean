@@ -15,6 +15,9 @@ import PolarNoise
 import SmoothThreshold
 import TestPower
 import TestPowerFar
+import TestPowerRay
+import PhysicalInterval
+import PhysicalShape
 
 /-! Kernel dependency audit for the main results and the conditional reductions.
 Run `lake env lean Beamforming.lean` after building. The auxiliary hypotheses
@@ -73,3 +76,9 @@ are listed in README.md and visible in the theorem signatures. -/
 #print axioms Beamforming.Polar.shape_from_power
 #print axioms Beamforming.Polar.lower_of_polynomial
 #print axioms Beamforming.Polar.interval_of_polynomial
+#print axioms Beamforming.Polar.polynomial_far_of_rays
+#print axioms Beamforming.Polar.polynomial_power_of_far
+#print axioms Beamforming.Polar.polynomial_weighted_approximation
+#print axioms Beamforming.Polar.lower_from_far_field
+#print axioms Beamforming.Polar.interval_from_far_field
+#print axioms Beamforming.Polar.shape_from_far_field

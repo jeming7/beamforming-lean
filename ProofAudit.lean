@@ -28,6 +28,8 @@ import Lift
 import Limits
 import Noise
 import Packing
+import PhysicalInterval
+import PhysicalShape
 import PlanarCapArea
 import PlanarCapCells
 import PlanarCapGeometry
@@ -47,10 +49,13 @@ import SmoothDensity
 import SmoothLimits
 import SmoothTests
 import SmoothThreshold
+import SmoothWeighted
 import Stochastic
 import TestPower
 import TestPowerCut
 import TestPowerFar
+import TestPowerPolar
+import TestPowerRay
 import TestPowerShell
 import Thinning
 import ThinningBits
@@ -250,6 +255,9 @@ import ThinningRate
 #print axioms Beamforming.Packing.density_nonneg
 #print axioms Beamforming.Packing.admissible
 #print axioms Beamforming.Packing.rigidity_of_limits
+#print axioms Beamforming.Polar.lower_from_far_field
+#print axioms Beamforming.Polar.interval_from_far_field
+#print axioms Beamforming.Polar.shape_from_far_field
 #print axioms Beamforming.PlanarCap.sector_meas
 #print axioms Beamforming.PlanarCap.cap_meas
 #print axioms Beamforming.PlanarCap.wedge_meas
@@ -400,6 +408,16 @@ import ThinningRate
 #print axioms Beamforming.Polar.polyWeight_homogeneous
 #print axioms Beamforming.Polar.spatial_threshold
 #print axioms Beamforming.Polar.polynomial_threshold
+#print axioms Beamforming.Polar.square_estimate
+#print axioms Beamforming.Polar.weight_estimate
+#print axioms Beamforming.Polar.integral_estimate
+#print axioms Beamforming.Polar.margin_pos
+#print axioms Beamforming.Polar.margin_tendsto
+#print axioms Beamforming.Polar.regularize_tendsto
+#print axioms Beamforming.Polar.regularize_ae
+#print axioms Beamforming.Polar.positive_moment
+#print axioms Beamforming.Polar.spatial_integral_tendsto
+#print axioms Beamforming.Polar.polynomial_weighted_approximation
 #print axioms BeamNoise.stochastic_interval
 #print axioms BeamNoise.stochastic_clipped_interval
 #print axioms Beamforming.Packing.test_power_along
@@ -416,6 +434,9 @@ import ThinningRate
 #print axioms Beamforming.Packing.outside_estimate
 #print axioms Beamforming.Packing.FarEstimate.annular
 #print axioms Beamforming.Packing.FarEstimate.decay
+#print axioms Beamforming.Polar.collected_along_far
+#print axioms Beamforming.Polar.polynomial_power_of_far
+#print axioms Beamforming.Polar.polynomial_far_of_rays
 #print axioms Beamforming.Packing.origin_sum
 #print axioms Beamforming.Thinning.factor_pos
 #print axioms Beamforming.Thinning.exists_separated
