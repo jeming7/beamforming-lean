@@ -9,4 +9,4 @@ rev = "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
 
 [[lean_lib]]
 name = "Beamforming"
-roots = ["Beamforming", "Field", "Gauge", "Finite", "Height", "Lift", "SlabPacking", "Rate", "Profile", "DualProfile", "Limits", "Rigidity", "Packing", "Kernel", "SharpInterval", "Noise", "Layers", "Bridge", "Stochastic", "Angular", "Saturation"]
+roots = ["Beamforming", "Angular", "Arc", "ArcDecay", "Bridge", "CircleAction", "CircleCorrection", "CircleDegree", "CircleEnergy", "CircleEstimates", "CircleExpansion", "CircleFilter", "CircleResidual", "CircleRows", "DualProfile", "Field", "Finite", "Gauge", "Height", "HeightRate", "Kernel", "Layers", "Lift", "Limits", "Noise", "Packing", "Profile", "Rate", "Rigidity", "Saturation", "SharpInterval", "SlabPacking", "Stochastic", "Thinning", "ThinningBits", "ThinningGrid", "ThinningPlanar", "ThinningRate"]

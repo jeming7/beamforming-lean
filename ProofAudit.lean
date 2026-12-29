@@ -1,10 +1,22 @@
 import Angular
+import Arc
+import ArcDecay
 import Bridge
+import CircleAction
+import CircleCorrection
+import CircleDegree
+import CircleEnergy
+import CircleEstimates
+import CircleExpansion
+import CircleFilter
+import CircleResidual
+import CircleRows
 import DualProfile
 import Field
 import Finite
 import Gauge
 import Height
+import HeightRate
 import Kernel
 import Layers
 import Lift
@@ -18,6 +30,11 @@ import Saturation
 import SharpInterval
 import SlabPacking
 import Stochastic
+import Thinning
+import ThinningBits
+import ThinningGrid
+import ThinningPlanar
+import ThinningRate
 
 #print axioms Beamforming.Angular.planar_meas
 #print axioms Beamforming.Angular.physical_meas
@@ -31,11 +48,84 @@ import Stochastic
 #print axioms Beamforming.Angular.physical_full_lift
 #print axioms Beamforming.Angular.physical_fixed_height_bounds
 #print axioms Beamforming.Angular.expected_slab_reduction
+#print axioms Beamforming.Angular.nonzero_arc
+#print axioms Beamforming.Angular.arc_test
+#print axioms Beamforming.Angular.physical_fixed_height_lower
+#print axioms Beamforming.Arc.continuous_wave
+#print axioms Beamforming.Arc.norm_wave
+#print axioms Beamforming.Arc.arc_decay
 #print axioms BeamNoise.norm_sq_L2
 #print axioms BeamNoise.field_integral
 #print axioms BeamNoise.unit_mem
 #print axioms BeamNoise.expected_cost
 #print axioms BeamNoise.expected_optimum
+#print axioms Beamforming.Circle.action_integral
+#print axioms Beamforming.Circle.action_norm
+#print axioms Beamforming.Circle.L_ge
+#print axioms Beamforming.Circle.L_pos
+#print axioms Beamforming.Circle.C_pos
+#print axioms Beamforming.Circle.mass_pos
+#print axioms Beamforming.Circle.inv_bounds
+#print axioms Beamforming.Circle.inv_shift
+#print axioms Beamforming.Circle.normalized_meas
+#print axioms Beamforming.Circle.normalized_bound
+#print axioms Beamforming.Circle.normalized_mem
+#print axioms Beamforming.Circle.normalized_norm
+#print axioms Beamforming.Circle.diff_bound
+#print axioms Beamforming.Circle.az_support
+#print axioms Beamforming.Circle.chord_ne
+#print axioms Beamforming.Circle.major_nn
+#print axioms Beamforming.Circle.major_int
+#print axioms Beamforming.Circle.complexK_norm
+#print axioms Beamforming.Circle.diff_control
+#print axioms Beamforming.Circle.degree_bound
+#print axioms Beamforming.Circle.indexed_degree_bound
+#print axioms Beamforming.Circle.field_pairing
+#print axioms Beamforming.Circle.weights_energy
+#print axioms Beamforming.Circle.diff_product
+#print axioms Beamforming.Circle.joint
+#print axioms Beamforming.Circle.amp_shift
+#print axioms Beamforming.Circle.amp_env
+#print axioms Beamforming.Circle.K_nonneg
+#print axioms Beamforming.Circle.K_env
+#print axioms Beamforming.Circle.K_chord
+#print axioms Beamforming.Circle.K_small
+#print axioms Beamforming.Circle.fourth_diff
+#print axioms Beamforming.Circle.K_shift
+#print axioms Beamforming.Circle.fiber_card
+#print axioms Beamforming.Circle.wt_bd
+#print axioms Beamforming.Circle.coeff_bd
+#print axioms Beamforming.Circle.phase_neg
+#print axioms Beamforming.Circle.freq_shift
+#print axioms Beamforming.Circle.scalar_expansion
+#print axioms Beamforming.Circle.expansion
+#print axioms Beamforming.Circle.phase_add
+#print axioms Beamforming.Circle.phase_chord
+#print axioms Beamforming.Circle.phase_lip
+#print axioms Beamforming.Circle.phase_lower
+#print axioms Beamforming.Circle.dir_bd
+#print axioms Beamforming.Circle.dir_lip
+#print axioms Beamforming.Circle.dir_zero
+#print axioms Beamforming.Circle.phase_pow
+#print axioms Beamforming.Circle.dir_decay
+#print axioms Beamforming.Circle.amp_bd
+#print axioms Beamforming.Circle.chord_upper
+#print axioms Beamforming.Circle.amp_decay
+#print axioms Beamforming.Circle.complexK_meas
+#print axioms Beamforming.Circle.complexK_bd
+#print axioms Beamforming.Circle.complexK_row
+#print axioms Beamforming.Circle.complexK_target
+#print axioms Beamforming.Circle.errorConstant_nonneg
+#print axioms Beamforming.Circle.residual
+#print axioms Beamforming.Circle.K_cont
+#print axioms Beamforming.Circle.K_int
+#print axioms Beamforming.Circle.env_cont
+#print axioms Beamforming.Circle.env_integral
+#print axioms Beamforming.Circle.mass_upper
+#print axioms Beamforming.Circle.mass_lower
+#print axioms Beamforming.Circle.mass_shift
+#print axioms Beamforming.Circle.mass_cont
+#print axioms Beamforming.Circle.mass_eq
 #print axioms Beamforming.Profile.dual_pos
 #print axioms Beamforming.Profile.exponent_gt_one
 #print axioms Beamforming.Profile.exp_relation
@@ -83,6 +173,9 @@ import Stochastic
 #print axioms Beamforming.Height.universal_bound
 #print axioms Beamforming.Height.graph_minmax
 #print axioms Beamforming.Height.coincident
+#print axioms Beamforming.Angular.planar_recovery
+#print axioms Beamforming.Angular.fixed_height_rate
+#print axioms Beamforming.Angular.expected_fixed_height_rate
 #print axioms BeamKernel.row_estimate
 #print axioms BeamKernel.integrated_estimate
 #print axioms BeamKernel.scaled_pointwise
@@ -177,3 +270,20 @@ import Stochastic
 #print axioms SlabPacking.count_bound
 #print axioms BeamNoise.stochastic_interval
 #print axioms BeamNoise.stochastic_clipped_interval
+#print axioms Beamforming.Thinning.factor_pos
+#print axioms Beamforming.Thinning.exists_separated
+#print axioms Beamforming.Thinning.near_symm
+#print axioms Beamforming.Thinning.card_near
+#print axioms Beamforming.Thinning.exclusive
+#print axioms Beamforming.Thinning.multiplier_nonneg
+#print axioms Beamforming.Thinning.multiplier_le
+#print axioms Beamforming.Thinning.unbiased
+#print axioms Beamforming.Thinning.disjoint_moment
+#print axioms Beamforming.Thinning.moment_le
+#print axioms Beamforming.Thinning.covariance_le
+#print axioms Beamforming.Thinning.planar_unit
+#print axioms Beamforming.Thinning.grid_rate
+#print axioms Beamforming.Thinning.pad
+#print axioms Beamforming.Thinning.planar_design
+#print axioms Beamforming.Thinning.finite_design
+#print axioms Beamforming.Thinning.planar_rate

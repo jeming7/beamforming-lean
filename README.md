@@ -1,6 +1,6 @@
 # Distributed beamforming and minimum spacing
 
-These are Lean 4 proofs for a minimum-error array design problem. They cover the finite-array interval, the fixed-layout height formula, and parts of the large-array arguments. **The general spacing law and the fixed-height rate are conditional here.** See the assumptions below before interpreting a successful build.
+These are Lean 4 proofs for a minimum-error array design problem. They prove the finite-array interval, the fixed-layout height formula and the two-sided fixed-height rate for the expected loss. **The general spacing theorem is still conditional.** The proof map below identifies its open steps.
 
 ## Reproduce the checks
 
@@ -15,7 +15,7 @@ lake env lean Beamforming.lean
 lake env lean ProofAudit.lean
 ```
 
-The first cache download can be large. The last two commands print the axiom dependencies of the principal results and a wider list of 158 named theorems and lemmas, respectively. A normal build checks the local declarations with the Lean kernel. The expected foundations are propositional extensionality, classical choice and quotient soundness. The presence of a theorem hypothesis is separate from its axiom audit. Inspect the signatures and definitions to see what remains assumed.
+The first cache download can be large. The last two commands print the axiom dependencies of the principal results and a wider list of 251 named theorems and lemmas, respectively. A normal build checks the local declarations with the Lean kernel. The expected foundations are propositional extensionality, classical choice and quotient soundness. The presence of a theorem hypothesis is separate from its axiom audit. Inspect the signatures and definitions to see what remains assumed.
 
 ## Model and proof map
 
@@ -42,8 +42,10 @@ The first cache download can be large. The last two commands print the axiom dep
 
 * [Height](Height.lean) proves the graph minimum over actual acyclic orientations for a nonempty finite team. Each longest directed path exists. The minimum span is attained, the feasibility criterion is an equivalence, and equally spaced heights give a universal bound that is sharp for coincident positions.
 * [Lift](Lift.lean) proves the phase identity, field and power invariance, surjectivity of rephasing, equality of all attainable layout errors, and the equivalence of the constrained horizontal and slab optimizations. For real-valued infima compare feasible problems. Lean gives an arbitrary default to the infimum of the empty set.
-* [Angular](Angular.lean) uses the actual plane wave at a fixed elevation and an arbitrary Borel probability measure on azimuth in radians. `expected_slab_reduction` proves equality between the expected-error infimum over slab layouts and physical drives and the coherent planar infimum with the span constraint. The module also specializes the conditional rate bound to these responses.
-* [SlabPacking](SlabPacking.lean) and [Rate](Rate.lean) prove a quadratic count by a box argument, bound the sum of inverse-distance powers, and prove the two-sided rate bounds in `fixed_height_bounds` **assuming** a nonorthogonal test with the stated power decay and planar approximants of the indicated order. Establishing those two analytic inputs for every target in the manuscript is still required. The box argument proves the required order with different constants from the cylinder calculation.
+* [Angular](Angular.lean) uses the actual plane wave at a fixed elevation and an arbitrary Borel probability measure on azimuth in radians. `expected_slab_reduction` proves equality between the expected-error infimum over slab layouts and physical drives and the coherent planar infimum with the span constraint. For the rate the azimuth law is uniform and normalized.
+* [Arc](Arc.lean) and [ArcDecay](ArcDecay.lean) supply a test with nonzero pairing and prove its power decay. [SlabPacking](SlabPacking.lean) and [Rate](Rate.lean) give a quadratic count and a lower bound uniform in the layout.
+* [CircleEnergy](CircleEnergy.lean) through [CircleResidual](CircleResidual.lean) construct the planar field using a Fourier expansion on a square, a finite grid and a correction of the coefficients. [Thinning](Thinning.lean) through [ThinningRate](ThinningRate.lean) remove conflicts and complete the team to exactly the requested size.
+* [HeightRate](HeightRate.lean) proves `Beamforming.Angular.expected_fixed_height_rate` directly for the expected integrated squared error of noisy plane waves. It combines both analytic estimates for every positive team size, any fixed finite nonnegative slab height, any positive spacing and wavenumber, and an elevation strictly between the poles. The measurable target is nonzero in L² and its circle H¹ᐟ² difference quotient is integrable on the product of the circles. The errors are measurable, independent across agents at each direction and have a common nonzero mean and a positive finite variance. The constants are uniform in the noise laws with those moments. No planar recovery or test decay hypothesis is left in this result.
 
 ### Theorem 3. Finite arrays
 

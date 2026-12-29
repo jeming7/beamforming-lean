@@ -9,6 +9,7 @@ import Bridge
 import Stochastic
 import Angular
 import Saturation
+import HeightRate
 
 /-! Kernel dependency audit for the main results and the conditional reductions.
 Run `lake env lean Beamforming.lean` after building. The auxiliary hypotheses
@@ -48,3 +49,8 @@ are listed in README.md and visible in the theorem signatures. -/
 #print axioms Beamforming.Angular.physical_fixed_height_bounds
 #print axioms BeamNoise.stochastic_interval
 #print axioms BeamNoise.stochastic_clipped_interval
+#print axioms Beamforming.Angular.arc_test
+#print axioms Beamforming.Angular.physical_fixed_height_lower
+#print axioms Beamforming.Angular.planar_recovery
+#print axioms Beamforming.Angular.fixed_height_rate
+#print axioms Beamforming.Angular.expected_fixed_height_rate
