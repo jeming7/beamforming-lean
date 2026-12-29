@@ -11,25 +11,47 @@ import CircleExpansion
 import CircleFilter
 import CircleResidual
 import CircleRows
+import CompactDensity
+import CompactVague
 import DualProfile
 import Field
 import Finite
 import Gauge
 import Height
 import HeightRate
+import KeplerBridge
+import KeplerBridgeCount
+import KeplerBridgePlanar
 import Kernel
 import Layers
 import Lift
 import Limits
 import Noise
 import Packing
+import PlanarCapArea
+import PlanarCapCells
+import PlanarCapGeometry
+import PolarCompact
+import PolarDual
+import PolarIntegral
+import PolarInterval
+import PolarNoise
+import PolarSpace
 import Profile
 import Rate
 import Rigidity
 import Saturation
 import SharpInterval
 import SlabPacking
+import SmoothDensity
+import SmoothLimits
+import SmoothTests
+import SmoothThreshold
 import Stochastic
+import TestPower
+import TestPowerCut
+import TestPowerFar
+import TestPowerShell
 import Thinning
 import ThinningBits
 import ThinningGrid
@@ -126,6 +148,10 @@ import ThinningRate
 #print axioms Beamforming.Circle.mass_shift
 #print axioms Beamforming.Circle.mass_cont
 #print axioms Beamforming.Circle.mass_eq
+#print axioms Beamforming.Packing.measure_cap_of_cubes
+#print axioms Beamforming.Packing.vague_density
+#print axioms Beamforming.Packing.subsequence_density
+#print axioms Beamforming.Packing.subsequence_vague
 #print axioms Beamforming.Profile.dual_pos
 #print axioms Beamforming.Profile.exponent_gt_one
 #print axioms Beamforming.Profile.exp_relation
@@ -176,6 +202,13 @@ import ThinningRate
 #print axioms Beamforming.Angular.planar_recovery
 #print axioms Beamforming.Angular.fixed_height_rate
 #print axioms Beamforming.Angular.expected_fixed_height_rate
+#print axioms Beamforming.Packing.periodic_of_count
+#print axioms Beamforming.Packing.periodic_rescale
+#print axioms Beamforming.Packing.periodicBound_three
+#print axioms Beamforming.Packing.euclidean_separation
+#print axioms Beamforming.Packing.finite_inside
+#print axioms Beamforming.Packing.periodic_cover_bound
+#print axioms Beamforming.Packing.periodicBound_two
 #print axioms BeamKernel.row_estimate
 #print axioms BeamKernel.integrated_estimate
 #print axioms BeamKernel.scaled_pointwise
@@ -217,6 +250,75 @@ import ThinningRate
 #print axioms Beamforming.Packing.density_nonneg
 #print axioms Beamforming.Packing.admissible
 #print axioms Beamforming.Packing.rigidity_of_limits
+#print axioms Beamforming.PlanarCap.sector_meas
+#print axioms Beamforming.PlanarCap.cap_meas
+#print axioms Beamforming.PlanarCap.wedge_meas
+#print axioms Beamforming.PlanarCap.wedge_area
+#print axioms Beamforming.PlanarCap.sector_area
+#print axioms Beamforming.PlanarCap.sector_finite
+#print axioms Beamforming.PlanarCap.cap_area
+#print axioms Beamforming.PlanarCap.fraction_le_one
+#print axioms Beamforming.PlanarCap.cap_relative
+#print axioms Beamforming.PlanarCap.disk_area
+#print axioms Beamforming.PlanarCap.retained_meas
+#print axioms Beamforming.PlanarCap.retained_disjoint
+#print axioms Beamforming.PlanarCap.fan_sum
+#print axioms Beamforming.PlanarCap.retained_area
+#print axioms Beamforming.PlanarCap.count
+#print axioms Beamforming.PlanarCap.frame_mp
+#print axioms Beamforming.PlanarCap.frame_norm
+#print axioms Beamforming.PlanarCap.frame_distance
+#print axioms Beamforming.PlanarCap.cut_meas
+#print axioms Beamforming.PlanarCap.fan_meas
+#print axioms Beamforming.PlanarCap.fan_ball
+#print axioms Beamforming.PlanarCap.cut_ball
+#print axioms Beamforming.PlanarCap.cut_relative
+#print axioms Beamforming.PlanarCap.mem_cut
+#print axioms Beamforming.PlanarCap.fan_endpoint
+#print axioms Beamforming.PlanarCap.no_triple
+#print axioms Beamforming.PlanarCap.fan_disjoint
+#print axioms Beamforming.Polar.plane_pack
+#print axioms Beamforming.Polar.space_pack
+#print axioms Beamforming.Polar.shape_from_power
+#print axioms Beamforming.Polar.cutoff_power
+#print axioms Beamforming.Polar.pairing_identity
+#print axioms Beamforming.Polar.peak_moment_pos
+#print axioms Beamforming.Polar.selected_threshold
+#print axioms Beamforming.Polar.one_sided_threshold
+#print axioms Beamforming.Polar.polar_integral
+#print axioms Beamforming.Polar.radial_monomial
+#print axioms Beamforming.Polar.weight_meas
+#print axioms Beamforming.Polar.weight_nn
+#print axioms Beamforming.Polar.weight_ray
+#print axioms Beamforming.Polar.weight_characterization
+#print axioms Beamforming.Polar.threshold_from_radius
+#print axioms Beamforming.Polar.area_ne_zero
+#print axioms Beamforming.Polar.ballVolume_pos
+#print axioms Beamforming.Polar.surface_integral
+#print axioms Beamforming.Polar.antipode_involutive
+#print axioms Beamforming.Polar.antipode_preserving
+#print axioms Beamforming.Polar.radius_volume
+#print axioms Beamforming.Polar.homogeneous_threshold
+#print axioms Beamforming.Polar.selected_identity
+#print axioms Beamforming.Polar.selected_lower
+#print axioms Beamforming.Polar.clipped_designs
+#print axioms Beamforming.Polar.physical_interval
+#print axioms Beamforming.Polar.line_layout
+#print axioms Beamforming.Polar.physical_eventual_lower
+#print axioms Beamforming.Polar.coefficient_two
+#print axioms Beamforming.Polar.coefficient_three
+#print axioms Beamforming.Polar.physical_ray
+#print axioms Beamforming.Polar.physical_shape
+#print axioms Beamforming.Polar.expected_scaled_error
+#print axioms Beamforming.Polar.coordinates_preserving
+#print axioms Beamforming.Polar.coordinates_sqDist
+#print axioms Beamforming.Polar.coordinates_spaced
+#print axioms Beamforming.Polar.pull_threshold
+#print axioms Beamforming.Polar.physical_constants_two
+#print axioms Beamforming.Polar.physical_constants_three
+#print axioms Beamforming.Polar.constants_pos
+#print axioms Beamforming.Polar.planeWave_mem
+#print axioms Beamforming.Polar.physical_threshold
 #print axioms Beamforming.Profile.exponent_pos
 #print axioms Beamforming.Profile.exponent_two_div
 #print axioms Beamforming.Profile.peak_nn
@@ -268,8 +370,53 @@ import ThinningRate
 #print axioms Beamforming.Asymptotic.sharp_interval
 #print axioms SlabPacking.count_explicit
 #print axioms SlabPacking.count_bound
+#print axioms Beamforming.Polar.coordinates_separate
+#print axioms Beamforming.Polar.polynomial_dense
+#print axioms Beamforming.Polar.polynomial_smooth
+#print axioms Beamforming.Polar.polynomial_dense_Lp
+#print axioms Beamforming.Polar.approx_polynomial
+#print axioms Beamforming.Polar.pairMagnitude_continuous
+#print axioms Beamforming.Polar.pairMagnitude_ae
+#print axioms Beamforming.Polar.pairMagnitude_sq
+#print axioms Beamforming.Polar.inL2_ae
+#print axioms Beamforming.Polar.inL2_continuous
+#print axioms Beamforming.Polar.inL2_pairing
+#print axioms Beamforming.Polar.two_le_dualExp
+#print axioms Beamforming.Polar.pair_power_identity
+#print axioms Beamforming.Polar.poly_inL2
+#print axioms Beamforming.Polar.polynomial_approximation
+#print axioms Beamforming.Polar.polyBound_eq
+#print axioms Beamforming.Polar.polynomial_level_approximation
+#print axioms Beamforming.Polar.selected_of_polynomial
+#print axioms Beamforming.Polar.lower_of_polynomial
+#print axioms Beamforming.Polar.interval_of_polynomial
+#print axioms Beamforming.Polar.physical_amplitude_pos
+#print axioms Beamforming.Polar.spatialWeight_nonneg
+#print axioms Beamforming.Polar.polyWeight_nonneg
+#print axioms Beamforming.Polar.polyEnvelope_continuous
+#print axioms Beamforming.Polar.weight_continuousOn
+#print axioms Beamforming.Polar.polyWeight_continuousOn
+#print axioms Beamforming.Polar.weight_homogeneous
+#print axioms Beamforming.Polar.polyWeight_homogeneous
+#print axioms Beamforming.Polar.spatial_threshold
+#print axioms Beamforming.Polar.polynomial_threshold
 #print axioms BeamNoise.stochastic_interval
 #print axioms BeamNoise.stochastic_clipped_interval
+#print axioms Beamforming.Packing.test_power_along
+#print axioms Beamforming.Packing.collected_eq
+#print axioms Beamforming.Packing.collected_along
+#print axioms Beamforming.Packing.testScale_positive
+#print axioms Beamforming.Packing.testScale_power
+#print axioms Beamforming.Packing.uniform_test_power
+#print axioms Beamforming.Packing.testCut_bounds
+#print axioms Beamforming.Packing.testCut_continuous
+#print axioms Beamforming.Packing.testCut_support
+#print axioms Beamforming.Packing.testCut_eq
+#print axioms Beamforming.Packing.testCut_integral
+#print axioms Beamforming.Packing.outside_estimate
+#print axioms Beamforming.Packing.FarEstimate.annular
+#print axioms Beamforming.Packing.FarEstimate.decay
+#print axioms Beamforming.Packing.origin_sum
 #print axioms Beamforming.Thinning.factor_pos
 #print axioms Beamforming.Thinning.exists_separated
 #print axioms Beamforming.Thinning.near_symm

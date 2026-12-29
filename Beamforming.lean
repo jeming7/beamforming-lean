@@ -10,6 +10,11 @@ import Stochastic
 import Angular
 import Saturation
 import HeightRate
+import PolarCompact
+import PolarNoise
+import SmoothThreshold
+import TestPower
+import TestPowerFar
 
 /-! Kernel dependency audit for the main results and the conditional reductions.
 Run `lake env lean Beamforming.lean` after building. The auxiliary hypotheses
@@ -54,3 +59,17 @@ are listed in README.md and visible in the theorem signatures. -/
 #print axioms Beamforming.Angular.planar_recovery
 #print axioms Beamforming.Angular.fixed_height_rate
 #print axioms Beamforming.Angular.expected_fixed_height_rate
+#print axioms Beamforming.Packing.periodicBound_two
+#print axioms Beamforming.Packing.periodicBound_three
+#print axioms Beamforming.Packing.subsequence_vague
+#print axioms Beamforming.Packing.subsequence_density
+#print axioms Beamforming.Packing.uniform_test_power
+#print axioms Beamforming.Polar.expected_scaled_error
+#print axioms Beamforming.Polar.physical_threshold
+#print axioms Beamforming.Polar.physical_interval
+#print axioms Beamforming.Polar.coefficient_two
+#print axioms Beamforming.Polar.coefficient_three
+#print axioms Beamforming.Polar.physical_ray
+#print axioms Beamforming.Polar.shape_from_power
+#print axioms Beamforming.Polar.lower_of_polynomial
+#print axioms Beamforming.Polar.interval_of_polynomial
